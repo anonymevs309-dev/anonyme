@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnHub - تعليم البرمجة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <canvas id="matrix-canvas"></canvas>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <img src="/static/img/logo.svg" alt="logo" class="logo"> 
+        <span class="brand-text">LearnHub</span>
+      </a>
+      <nav class="main-nav">
+        <a href="/">الرئيسية</a>
+        <a href="/dashboard">لوحة التحكم</a>
+        {% if session.get('username') %}
+        <a href="/logout">تسجيل خروج ({{ session.get('username') }})</a>
+        {% else %}
+        <a href="/login">تسجيل دخول</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2025 LearnHub - جميع الحقوق محفوظة</div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="/static/js/matrix.js"></script>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner" data-aos="fade-up">
+    <h1 class="hero-title">منصة تعلم البرمجة متعددة المستويات</h1>
+    <p class="hero-sub">مبتدئ — متوسط — متقدم | تصميم مظلم مع تأثيرات Matrix و لمسات حمراء</p>
+
+    <div class="levels">
+      <div class="level">مبتدئ</div>
+      <div class="level">متوسط</div>
+      <div class="level">متقدم</div>
+    </div>
+
+    <div class="languages" data-aos="zoom-in" data-aos-delay="200">
+      {% for lang in languages %}
+      <a class="lang-card" href="/course/{{ lang.key }}" title="{{ lang.name }}">
+        <i class="{{ lang.icon }} lang-icon"></i>
+        <div class="lang-name">{{ lang.name }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="features container" data-aos="fade-up" data-aos-delay="300">
+  <div class="feature">
+    <h3>محتوى منظم</h3>
+    <p>مقدمة، أمثلة عملية، روابط، وتمارين لكل لغة.</p>
+  </div>
+  <div class="feature">
+    <h3>لوحة تحكم</h3>
+    <p>متابعة التقدّم وصلاحيات للمشرفين.</p>
+  </div>
+  <div class="feature">
+    <h3>واجهة متجاوبة</h3>
+    <p>تصميم يعمل على الحاسوب والهاتف بسهولة.</p>
+  </div>
+</section>
+{% endblock %}

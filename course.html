@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container course" data-aos="fade-up">
+  <h2>دورة: {{ lang|upper }}</h2>
+  <section class="course-intro">
+    <h3>المقدمة</h3>
+    <p>{{ content.intro }}</p>
+  </section>
+  <section class="course-examples">
+    <h3>أمثلة عملية</h3>
+    {% for ex in content.examples %}
+      <div class="example">
+        <h4>{{ ex.title }}</h4>
+        <pre>{{ ex.code }}</pre>
+      </div>
+    {% endfor %}
+  </section>
+  <section class="course-links">
+    <h3>روابط مفيدة</h3>
+    <ul>
+      {% for l in content.links %}
+      <li><a href="{{ l.url }}" target="_blank">{{ l.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="course-exercises">
+    <h3>تمارين</h3>
+    <ol>
+      {% for ex in content.exercises %}
+      <li>{{ ex.q }}</li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}

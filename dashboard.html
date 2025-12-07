@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container dashboard" data-aos="fade-up">
+  <h2>لوحة التحكم</h2>
+  <p>مرحباً، {{ session.get('username') }}!</p>
+
+  {% if is_admin %}
+  <section class="admin-panel">
+    <h3>لوحة المشرف</h3>
+    <p>أدوات إدارة: (عرض المستخدمين، إضافة دور، إدارة الدورات)</p>
+    <p class="muted">ملاحظة: هذه نسخة توضيحية. يمكن توسيع وظائف الإدارة لاحقاً.</p>
+  </section>
+  {% endif %}
+
+  <section class="progress">
+    <h3>التقدّم</h3>
+    <div id="progress-list">جارٍ تحميل التقدّم...</div>
+  </section>
+</div>
+{% endblock %}

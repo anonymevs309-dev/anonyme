@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container auth" data-aos="fade-up">
+  <div class="login-card">
+    <h2>تسجيل الدخول</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for cat, msg in messages %}
+          <li class="flash {{ cat }}">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="/login">
+      <label>اسم المستخدم
+        <input name="username" required>
+      </label>
+      <label>كلمة المرور
+        <input name="password" type="password" required>
+      </label>
+      <button type="submit" class="btn-primary">دخول</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
